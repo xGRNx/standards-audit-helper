@@ -29,11 +29,11 @@
 
 ### English
 - Added all 93 Annex A items. Work through them by number, mark each as applicable or not, and point to your own controls (numbers only in this version, no built-in prompts yet)
-- Added a register of your organisation's controls. One control can cover several items and share its evidence, but every item gets its own result
+- Added a register of your organization's controls. One control can cover several items and share its evidence, but every item gets its own result
 - Controls that map to no Annex A item have their own place for a result
 - Added a "not in this round" result, which needs a reason
 - Open your own question pack from Excel for reference. It is never saved into the audit file
-- Renamed the organisation text field to "organisation's criteria"
+- Renamed the organization text field to "organization's criteria"
 - Files from beta.1 still open, but files from this version do not open in beta.1
 
 ## 0.1.0-beta.1 — 2026-12-26

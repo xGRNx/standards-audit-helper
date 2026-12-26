@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Content-Security-Policy: ปิดการเชื่อมต่อเบื้องหลังทุกชนิดจากหน้านี้
+      default-src 'none'   → ปิดทุกอย่างเป็นค่าเริ่มต้น
+      script-src 'self'    → รันได้เฉพาะไฟล์ JS ใน repo นี้ (ไม่มี CDN, ไม่มี inline script)
+      connect-src 'none'   → ห้าม fetch / XHR / WebSocket / beacon ไปที่ใดทั้งสิ้น
+      form-action 'none'   → ห้าม submit form ออกไป
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standards Audit Helper — beta</title>
+  <meta name="description" content="เครื่องมือตรวจภายในระบบบริหารตาม ISO/IEC 27001:2022 สำหรับทีมในองค์กร ทำงานใน browser ไม่เก็บข้อมูล · Internal audit helper for ISO/IEC 27001:2022. Not affiliated with or endorsed by ISO.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="favicon.svg" alt="" width="40" height="40">
+    <div class="brand">
+      <strong>Standards Audit Helper <span class="beta">BETA</span></strong>
+      <span id="stdName">ตรวจภายในระบบบริหารก่อน CB เข้าตรวจ</span>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <div class="actions">
+      <button id="btnOpen" class="btn">เปิดไฟล์งาน</button>
+      <button id="btnJson" class="btn" hidden>บันทึกเป็น JSON</button>
+      <button id="btnXlsx" class="btn primary" hidden>บันทึกเป็น Excel</button>
+    </div>
+  </header>
+  <nav id="tabs" class="tabs" aria-label="หน้า" hidden></nav>
+  <main id="main"></main>
+  <input type="file" id="file" accept=".xlsx,.json" hidden>
+  <input type="file" id="packFile" accept=".xlsx" hidden>
+  <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+  <footer class="foot">
+    <span id="ver"></span> · ทำงานในเบราว์เซอร์ทั้งหมด ไม่มีการจัดเก็บหรือส่งข้อมูล<br>
+    ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก International Organization for Standardization (ISO)
+  </footer>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/registry.js"></script>
+  <script src="standards/iso27001-2022.js"></script>
+  <script src="js/workfile.js"></script>
+  <script src="js/xlsx.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/questionpack.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
